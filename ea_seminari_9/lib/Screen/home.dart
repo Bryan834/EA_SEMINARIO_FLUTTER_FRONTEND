@@ -94,10 +94,7 @@ class HomeScreen extends StatelessWidget {
                 );
               }
             },
-            child: const Text(
-              'Eliminar',
-              style: TextStyle(color: Colors.red),
-            ),
+            child: const Text('Eliminar', style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -107,11 +104,12 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AuthController authController = Get.find<AuthController>();
-    
+
     return Scaffold(
       backgroundColor: Colors.grey.shade50,
       appBar: _buildAppBar(),
-      body: SingleChildScrollView( // ✅ SOLUCIÓN: Envolver en SingleChildScrollView
+      body: SingleChildScrollView(
+        // ✅ SOLUCIÓN: Envolver en SingleChildScrollView
         padding: const EdgeInsets.all(20),
         child: Column(
           children: [
@@ -122,7 +120,9 @@ class HomeScreen extends StatelessWidget {
             _buildQuickActions(),
             const SizedBox(height: 24),
             _buildUserInfo(authController),
-            const SizedBox(height: 20), // Espacio extra al final para evitar overflow
+            const SizedBox(
+              height: 20,
+            ), // Espacio extra al final para evitar overflow
           ],
         ),
       ),
@@ -217,7 +217,12 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildStatCard(String title, String value, IconData icon, Color color) {
+  Widget _buildStatCard(
+    String title,
+    String value,
+    IconData icon,
+    Color color,
+  ) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -253,10 +258,7 @@ class HomeScreen extends StatelessWidget {
           ),
           Text(
             title,
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.grey.shade600,
-            ),
+            style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
           ),
         ],
       ),
@@ -301,7 +303,12 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildActionButton(String text, IconData icon, Color color, VoidCallback onTap) {
+  Widget _buildActionButton(
+    String text,
+    IconData icon,
+    Color color,
+    VoidCallback onTap,
+  ) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -370,11 +377,23 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          _buildInfoRow(Icons.person, 'Usuario:', auth.currentUser.value?.username ?? 'N/A'),
+          _buildInfoRow(
+            Icons.person,
+            'Usuario:',
+            auth.currentUser.value?.username ?? 'N/A',
+          ),
           const SizedBox(height: 12),
-          _buildInfoRow(Icons.email, 'Email:', auth.currentUser.value?.gmail ?? 'N/A'),
+          _buildInfoRow(
+            Icons.email,
+            'Email:',
+            auth.currentUser.value?.gmail ?? 'N/A',
+          ),
           const SizedBox(height: 12),
-          _buildInfoRow(Icons.cake, 'Cumpleaños:', auth.currentUser.value?.birthday ?? 'N/A'),
+          _buildInfoRow(
+            Icons.cake,
+            'Cumpleaños:',
+            auth.currentUser.value?.birthday ?? 'N/A',
+          ),
           const SizedBox(height: 20),
           Row(
             children: [
@@ -427,10 +446,7 @@ class HomeScreen extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Colors.grey.shade600,
-                ),
+                style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
               ),
               const SizedBox(height: 4),
               Text(

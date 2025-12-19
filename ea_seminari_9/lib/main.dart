@@ -10,6 +10,7 @@ import 'Bindings/eventos_binding.dart';
 import 'Screen/user_detail.dart';
 import 'Screen/eventos_list.dart';
 import 'Screen/settings_screen.dart';
+import 'Screen/edit_profile_screen.dart';
 import 'Bindings/user_bindings.dart';
 
 void main() {
@@ -46,42 +47,35 @@ class MyApp extends StatelessWidget {
       ),
       initialRoute: '/login',
       getPages: [
-        GetPage(
-          name: '/login',
-          page: () => const LoginScreen(),
-        ),
-        GetPage(
-          name: '/register',
-          page: () => const RegisterScreen(),
-        ),
-        GetPage(
-          name: '/home',
-          page: () => const HomeScreen(),
-        ),
+        GetPage(name: '/login', page: () => const LoginScreen()),
+        GetPage(name: '/register', page: () => const RegisterScreen()),
+        GetPage(name: '/home', page: () => const HomeScreen()),
         GetPage(
           name: '/eventos',
           page: () => EventosListScreen(),
-          binding: EventosBinding(), 
+          binding: EventosBinding(),
         ),
         GetPage(
           name: '/users',
           page: () => const UserListScreen(),
-          binding: UserBinding(), 
+          binding: UserBinding(),
         ),
+        GetPage(name: '/settings', page: () => SettingsScreen()),
         GetPage(
-          name: '/settings',
-          page: () => SettingsScreen(),
+          name: '/edit_profile',
+          page: () => const EditProfileScreen(),
+          binding: UserBinding(),
         ),
         GetPage(
           name: '/user/:id',
           page: () => UserDetailScreen(userId: Get.parameters['id']!),
           binding: UserBinding(),
         ),
-         GetPage(
+        GetPage(
           name: '/evento/:id',
           page: () => EventosDetailScreen(eventoId: Get.parameters['id']!),
           binding: EventosBinding(),
-         )
+        ),
       ],
       defaultTransition: Transition.cupertino,
       debugShowCheckedModeBanner: false,

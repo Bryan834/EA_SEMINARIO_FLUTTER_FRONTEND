@@ -48,12 +48,16 @@ class CustomNavBar extends StatelessWidget {
     );
   }
 
-  BottomNavigationBarItem _buildNavItem(IconData icon, String label, int index) {
+  BottomNavigationBarItem _buildNavItem(
+    IconData icon,
+    String label,
+    int index,
+  ) {
     return BottomNavigationBarItem(
       icon: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: currentIndex == index 
+          color: currentIndex == index
               ? const Color(0xFF667EEA).withOpacity(0.1)
               : Colors.transparent,
           shape: BoxShape.circle,
@@ -65,7 +69,6 @@ class CustomNavBar extends StatelessWidget {
   }
 
   void _onItemTapped(int index) {
-
     if (index == currentIndex) return;
 
     switch (index) {

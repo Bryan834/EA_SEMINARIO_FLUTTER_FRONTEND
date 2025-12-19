@@ -99,10 +99,7 @@ class UserDetailScreen extends GetView<UserController> {
         const SizedBox(height: 8),
         Text(
           user.gmail,
-          style: TextStyle(
-            fontSize: 16,
-            color: Colors.grey.shade600,
-          ),
+          style: TextStyle(fontSize: 16, color: Colors.grey.shade600),
         ),
       ],
     );

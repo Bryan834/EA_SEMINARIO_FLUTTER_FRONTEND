@@ -5,7 +5,6 @@ import '../Widgets/user_card.dart';
 import '../Widgets/navigation_bar.dart';
 
 class UserListScreen extends GetView<UserController> {
-
   const UserListScreen({super.key});
 
   @override
@@ -38,14 +37,15 @@ class UserListScreen extends GetView<UserController> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.people_outline, size: 80, color: Colors.grey.shade400),
+                  Icon(
+                    Icons.people_outline,
+                    size: 80,
+                    color: Colors.grey.shade400,
+                  ),
                   const SizedBox(height: 16),
                   Text(
                     'No hay usuarios disponibles',
-                    style: TextStyle(
-                      fontSize: 18,
-                      color: Colors.grey.shade600,
-                    ),
+                    style: TextStyle(fontSize: 18, color: Colors.grey.shade600),
                   ),
                 ],
               ),
@@ -71,7 +71,8 @@ class UserListScreen extends GetView<UserController> {
             backgroundColor: Colors.green,
             colorText: Colors.white,
             borderRadius: 12,
-          );},
+          );
+        },
         backgroundColor: const Color(0xFF667EEA),
         child: const Icon(Icons.refresh, color: Colors.white),
       ),

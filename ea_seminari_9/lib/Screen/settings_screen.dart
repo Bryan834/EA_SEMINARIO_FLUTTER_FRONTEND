@@ -5,7 +5,7 @@ import '../Widgets/navigation_bar.dart';
 
 class SettingsScreen extends StatelessWidget {
   final AuthController authController = Get.find<AuthController>();
-  
+
   SettingsScreen({super.key});
 
   @override
@@ -57,7 +57,8 @@ class SettingsScreen extends StatelessWidget {
             ),
             child: Center(
               child: Text(
-                authController.currentUser.value?.username[0].toUpperCase() ?? 'U',
+                authController.currentUser.value?.username[0].toUpperCase() ??
+                    'U',
                 style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
@@ -81,7 +82,8 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  authController.currentUser.value?.gmail ?? 'email@ejemplo.com',
+                  authController.currentUser.value?.gmail ??
+                      'email@ejemplo.com',
                   style: TextStyle(
                     fontSize: 14,
                     color: Colors.white.withOpacity(0.9),
@@ -123,6 +125,13 @@ class SettingsScreen extends StatelessWidget {
               ),
             ),
           ),
+          _buildSettingItem(
+            icon: Icons.edit_outlined,
+            title: 'Editar Perfil',
+            subtitle: 'Actualiza tu información personal',
+            onTap: () => Get.toNamed('/edit_profile'),
+          ),
+          const Divider(height: 1),
           _buildSettingItem(
             icon: Icons.person_outline,
             title: 'Perfil',
@@ -233,10 +242,7 @@ class SettingsScreen extends StatelessWidget {
       ),
       subtitle: Text(
         subtitle,
-        style: TextStyle(
-          fontSize: 14,
-          color: Colors.grey.shade600,
-        ),
+        style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
       ),
       trailing: Container(
         padding: const EdgeInsets.all(8),
@@ -244,7 +250,11 @@ class SettingsScreen extends StatelessWidget {
           color: Colors.grey.shade100,
           shape: BoxShape.circle,
         ),
-        child: const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
+        child: const Icon(
+          Icons.arrow_forward_ios,
+          size: 16,
+          color: Colors.grey,
+        ),
       ),
       onTap: onTap,
     );
